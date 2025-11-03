@@ -1,0 +1,87 @@
+server:
+  port: 8080
+  servlet:
+    context-path: /pdf-intelligent
+
+spring:
+  application:
+    name: springboot-pdf-intelligent
+  servlet:
+    multipart:
+      max-file-size: 10MB
+      max-request-size: 100MB
+
+logging:
+  level:
+    com.abel.pdf: DEBUG
+    org.springframework: INFO
+    org.apache.pdfbox: WARN
+    com.itextpdf: WARN
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss} %-5level %logger{36} - %msg%n"
+    file: "%d{yyyy-MM-dd HH:mm:ss} %-5level %logger{36} - %msg%n"
+  file:
+    name: logs/pdf-intelligent.log
+    max-size: 100MB
+    max-history: 30
+
+# PDF配置
+pdf:
+  # 默认字体路径
+  default-font-path: classpath:fonts/SimHei.ttf
+  # 临时文件目录
+  temp-dir: temp/
+  # 图表配置
+  chart:
+    default-width: 500
+    default-height: 300
+    dpi: 300
+  # 校验配置
+  validation:
+    # 格式校验
+    format:
+      enabled: true
+      check-page-continuity: true
+      check-element-break: true
+      check-image-resolution: true
+    # 逻辑校验
+    logic:
+      enabled: true
+      knowledge-graph-url: http://localhost:7200/repositories/pdf-knowledge
+    # 合规校验
+    compliance:
+      enabled: true
+      # 支持的领域：finance, medical, general
+      default-domain: general
+      # 敏感术语库路径
+      sensitive-terms-path: classpath:sensitive-terms/
+
+# OCR配置
+ocr:
+  data-path: classpath:tessdata/
+  language: chi_sim+eng
+
+# 知识图谱配置
+knowledge-graph:
+  url: http://localhost:7200
+  repository: pdf-knowledge
+  username: admin
+  password: admin
+
+# 多模态处理配置
+multimodal:
+  # 语音转写配置
+  speech-to-text:
+    enabled: true
+    api-key: your-api-key
+    secret-key: your-secret-key
+  # 图片识别配置
+  image-recognition:
+    enabled: true
+    api-key: your-api-key
+    secret-key: your-secret-key
+  # 表格识别配置
+  table-recognition:
+    enabled: true
+    api-key: your-api-key
+    secret-key: your-secret-key
